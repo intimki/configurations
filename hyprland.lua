@@ -34,8 +34,8 @@ end)
 hl.env("GTK_THEME", "adw-gtk3-dark")
 hl.env("XCURSOR_THEME", "macOS-White")
 hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "macOS-White")
-hl.env("HYPRCURSOR_SIZE", "24")
+--hl.env("HYPRCURSOR_THEME", "macOS-White")
+--hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 hl.env("MOZ_DISABLE_RDD_SANDBOX", "1")
@@ -90,6 +90,7 @@ hl.config({
     },
     cursor = {
         default_monitor = "DP-1",
+        enable_hyprcursor = false,
         no_break_fs_vrr = 0,
         no_hardware_cursors = 1,
         use_cpu_buffer = 0,
