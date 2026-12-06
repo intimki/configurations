@@ -106,15 +106,28 @@ hl.config({
         force_default_wallpaper = 0,
         disable_hyprland_logo = true,
         enable_anr_dialog = false,
-        middle_click_paste = false
+        middle_click_paste = false,
+        focus_on_activate = true
     },
     ecosystem = {
-        enforce_permissions = true,
+        --enforce_permissions = true,
         no_update_news = true,
         no_donation_nag = true
     },
+    binds = {
+        hide_special_on_workspace_change = true,
+    },
     opengl = { nvidia_anti_flicker = false }
 })
+
+hl.animation({
+    leaf = "global",
+    enabled = true,
+    speed = 3,
+    bezier = "default"
+})
+
+--hl.permission("^/usr/bin/noctalia$", "screencopy", "allow")
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -124,6 +137,9 @@ local mainMod = "SUPER"
 local ipc = "noctalia msg "
 
 local customWorkspace1 = "name:Ігри"
+
+hl.bind(mainMod .. " + ESCAPE", hl.dsp.workspace.toggle_special())
+hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.window.move({ workspace = "special" }))
 
 hl.bind(mainMod .. " + TAB", hl.dsp.focus({ workspace = customWorkspace1 }))
 
@@ -156,12 +172,15 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+hl.bind("mouse:276", hl.dsp.global("discord:discord-push-to-talk"))
+
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
 local gameClasses = "^steam_app_.*|^cs2$|^dota2$|^Minecraft.*"
 local noScreenShareClasses = "org.telegram.desktop"
+local specialClasses = "discord|steam|org.telegram.desktop"
 
 hl.workspace_rule({ workspace = "1", monitor = "DP-1", persistent = true })
 hl.workspace_rule({ workspace = customWorkspace1, monitor = "DP-1" })
@@ -175,15 +194,17 @@ hl.window_rule({
     match = { class = gameClasses },
     workspace = customWorkspace1,
     content = "game",
-    immediate = true,
-    fullscreen = true,
-    float = false,
-    decorate = false
+    immediate = true
 })
 
 hl.window_rule({
     match = { class = noScreenShareClasses },
     no_screen_share = true
+})
+
+hl.window_rule({
+    match = { class = specialClasses },
+    workspace = "special:special"
 })
 
 hl.window_rule({
@@ -215,3 +236,6 @@ hl.layer_rule({
   },
   no_anim = true,
 })
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()
